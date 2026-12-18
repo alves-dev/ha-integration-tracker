@@ -8,11 +8,21 @@ All user-relevant changes are documented in this file.
 
 - Moved panel sorting from the `Sort` and `Direction` filters to clickable table
   headers with an ascending or descending indicator.
+- Expanded the integration details dialog and separated manual usages from
+  automatic detections.
+- Replaced the textual installation state with themed check and close icons.
+- Reworked tag editing into removable chips with Enter/comma support for adding tags.
+- Kept tag removal controls visible without requiring hover.
+- Added an update-available indicator when a newer installed version is reported.
+- Made the `Known usages` section collapsible to keep the details view compact.
+- Reworked the review panel into a visual status summary and history timeline.
+- Added the next review date, state icons, and a collapsible history for review records.
 
 ### Fixed
 
 - Removed duplicated text in the `Last review` column when an item has never
   been reviewed.
+- Marked automatic usage detections as experimental in the details dialog.
 
 ## [2026.11.0] - 2026-11-06
 
