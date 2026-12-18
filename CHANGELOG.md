@@ -25,6 +25,8 @@ All user-relevant changes are documented in this file.
 - Removed duplicated text in the `Last review` column when an item has never
   been reviewed.
 - Marked automatic usage detections as experimental in the details dialog.
+- Fixed Hassfest compatibility by ordering manifest keys and declaring the
+  integration as Config Entry-only during YAML setup validation.
 
 ## [2026.11.0] - 2026-11-06
 

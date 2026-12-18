@@ -1,11 +1,11 @@
 {
   "domain": "integration_tracker",
   "name": "Integration Tracker",
-  "codeowners": [
-    "@alves-dev"
-  ],
   "categories": [
     "computers_network"
+  ],
+  "codeowners": [
+    "@alves-dev"
   ],
   "config_flow": true,
   "dependencies": [

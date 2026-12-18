@@ -48,6 +48,7 @@
 - Added next-review scheduling, state icons, and collapsible long review histories.
 - Added a reproducible read-only Playwright demo and README visual tour assets.
 - Added the integration logo and inventory overview screenshot to the README.
+- Fixed manifest ordering and Config Entry-only schema validation for Hassfest.
 
 ## 2026.11.06
 
