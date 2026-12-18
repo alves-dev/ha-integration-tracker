@@ -30,6 +30,14 @@
 *This changelog documents the state when Context Mesh was added.*
 *Future changes will be tracked below.*
 
+## 2026.12.18
+
+- Validated the integration against the Home Assistant integration standards.
+- Classified the integration for Marketplace browsing under `computers_network`.
+- Updated the README to document its default Marketplace availability and installation paths.
+- Simplified panel sorting by moving sort and direction controls into clickable table headers.
+- Fixed duplicated review text in the panel's `Last review` column.
+
 ## 2026.11.06
 
 - Moved blueprint filesystem traversal to Home Assistant's executor so usage

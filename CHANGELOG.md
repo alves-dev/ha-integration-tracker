@@ -2,6 +2,18 @@
 
 All user-relevant changes are documented in this file.
 
+## [2026.12.0] - 2026-12-18
+
+### Changed
+
+- Moved panel sorting from the `Sort` and `Direction` filters to clickable table
+  headers with an ascending or descending indicator.
+
+### Fixed
+
+- Removed duplicated text in the `Last review` column when an item has never
+  been reviewed.
+
 ## [2026.11.0] - 2026-11-06
 
 ### Fixed

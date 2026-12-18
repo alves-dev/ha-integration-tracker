@@ -210,12 +210,15 @@ class IntegrationTrackerPanel extends HTMLElement {
 
   _sortValue(item) {
     switch (this._filters.sort) {
+      case "store": return this._storeLabel(item).toLocaleLowerCase();
+      case "category": return (item.category || "").toLocaleLowerCase();
       case "rating": return item.rating;
       case "status": return item.status || "";
       case "last_reviewed": return item.last_reviewed_at || "";
       case "discovered": return item.discovered_at;
       case "usages": return item.usages.length;
       case "installed": return item.installed ? 1 : 0;
+      case "version": return (item.version || "").toLocaleLowerCase();
       default: return item.name.toLocaleLowerCase();
     }
   }
@@ -273,7 +276,9 @@ class IntegrationTrackerPanel extends HTMLElement {
     const actionTarget = event.target.closest("[data-action]");
     if (!actionTarget) return;
     const action = actionTarget.dataset.action;
-    if (action === "open") {
+    if (action === "sort") {
+      this._sortByColumn(actionTarget.dataset.sort);
+    } else if (action === "open") {
       this._selectedId = actionTarget.dataset.itemId;
       this._editingUsageId = undefined;
       this.render();
@@ -314,6 +319,17 @@ class IntegrationTrackerPanel extends HTMLElement {
     } else if (["confirm-usage", "ignore-usage", "convert-usage"].includes(action)) {
       await this._moderateUsage(actionTarget, action);
     }
+  }
+
+  _sortByColumn(sort) {
+    if (!sort) return;
+    if (this._filters.sort === sort) {
+      this._filters.direction = this._filters.direction === "asc" ? "desc" : "asc";
+    } else {
+      this._filters.sort = sort;
+      this._filters.direction = "asc";
+    }
+    this._renderResults();
   }
 
   async _handleSubmit(event) {
@@ -572,10 +588,6 @@ class IntegrationTrackerPanel extends HTMLElement {
         <label><span>Usage source</span><select data-filter="usageSource">${option("all", "All", f.usageSource)}${option("manual", "Manual", f.usageSource)}${option("detected", "Detected", f.usageSource)}</select></label>
         <label><span>Usage state</span><select data-filter="usageState">${option("all", "All", f.usageState)}${option("candidate", "Candidate", f.usageState)}${option("confirmed", "Confirmed", f.usageState)}${option("ignored", "Ignored", f.usageState)}${option("stale", "Stale", f.usageState)}</select></label>
         <label><span>Confidence</span><select data-filter="usageConfidence">${option("all", "All", f.usageConfidence)}${option("high", "High", f.usageConfidence)}${option("medium", "Medium", f.usageConfidence)}${option("low", "Low", f.usageConfidence)}</select></label>
-        <label><span>Sort</span><select data-filter="sort">
-          ${option("name", "Name", f.sort)}${option("rating", "Rating", f.sort)}${option("status", "Status", f.sort)}${option("last_reviewed", "Last reviewed", f.sort)}${option("discovered", "Discovered", f.sort)}${option("usages", "Usage count", f.sort)}${option("installed", "Installation", f.sort)}
-        </select></label>
-        <label><span>Direction</span><select data-filter="direction">${option("asc", "Ascending", f.direction)}${option("desc", "Descending", f.direction)}</select></label>
       </section>`;
   }
 
@@ -592,9 +604,22 @@ class IntegrationTrackerPanel extends HTMLElement {
     return `
       <div class="result-count">${items.length} of ${this._data.items.length} integrations</div>
       <div class="table-wrap"><table>
-        <thead><tr><th>Integration</th><th>Store</th><th>Category</th><th>Status</th><th>Rating</th><th>Uses</th><th>Last review</th><th>Installed</th><th>Version</th></tr></thead>
+        <thead><tr>${this._renderSortHeader("Integration", "name")}${this._renderSortHeader("Store", "store")}${this._renderSortHeader("Category", "category")}${this._renderSortHeader("Status", "status")}${this._renderSortHeader("Rating", "rating")}${this._renderSortHeader("Uses", "usages")}${this._renderSortHeader("Last review", "last_reviewed")}${this._renderSortHeader("Installed", "installed")}${this._renderSortHeader("Version", "version")}</tr></thead>
         <tbody>${items.map((item) => this._renderRow(item)).join("")}</tbody>
       </table></div>`;
+  }
+
+  _renderSortHeader(label, sort) {
+    const active = this._filters.sort === sort;
+    const direction = active && this._filters.direction === "desc" ? "desc" : "asc";
+    const arrow = active ? (direction === "asc" ? "↑" : "↓") : "";
+    return `<th aria-sort="${active ? (direction === "asc" ? "ascending" : "descending") : "none"}"><button class="table-sort" data-action="sort" data-sort="${sort}" aria-label="Sort by ${label}${active ? `, currently ${direction === "asc" ? "ascending" : "descending"}` : ""}">${label}<span aria-hidden="true">${arrow}</span></button></th>`;
+  }
+
+  _renderReviewCell(item) {
+    const reviewLabel = REVIEW_LABELS[item.review_state] || "Unknown";
+    if (!item.last_reviewed_at) return `<td>${escapeHtml(reviewLabel)}</td>`;
+    return `<td><span>${escapeHtml(this._formatDate(item.last_reviewed_at))}</span><small class="review-state">${escapeHtml(reviewLabel)}</small></td>`;
   }
 
   _renderRow(item) {
@@ -605,7 +630,7 @@ class IntegrationTrackerPanel extends HTMLElement {
       <td>${this._badge(item.status ? STATUS_LABELS[item.status] : "No status", this._statusClass(item))}</td>
       <td class="stars" aria-label="${item.rating ? `${item.rating} stars` : "No rating"}">${item.rating ? "★".repeat(item.rating) + "☆".repeat(3 - item.rating) : "—"}</td>
       <td>${item.usages.length}</td>
-      <td>${escapeHtml(this._formatDate(item.last_reviewed_at))}<small>${escapeHtml(REVIEW_LABELS[item.review_state])}</small></td>
+      ${this._renderReviewCell(item)}
       <td>${this._badge(item.installed ? "Installed" : "Uninstalled", item.installed ? "success" : "muted")}</td>
       <td>${escapeHtml(item.version || "—")}</td>
     </tr>`;
@@ -729,9 +754,9 @@ class IntegrationTrackerPanel extends HTMLElement {
       .filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:12px; padding:16px; margin-bottom:18px; } .filters .search { grid-column:span 2; }
       label { display:flex; flex-direction:column; gap:6px; font-size:.9rem; } label>span,legend { font-weight:600; } label small { color:var(--secondary-text-color); font-weight:400; }
       input,select,textarea { width:100%; color:var(--primary-text-color); background:var(--input-fill-color, var(--secondary-background-color)); border:1px solid var(--input-idle-line-color, var(--divider-color)); border-radius:8px; padding:10px 12px; } textarea { resize:vertical; }
-      .result-count { color:var(--secondary-text-color); margin:0 0 8px 4px; } .table-wrap { overflow:auto; } table { width:100%; border-collapse:collapse; min-width:980px; } th,td { padding:13px 12px; text-align:left; border-bottom:1px solid var(--divider-color); } th { color:var(--secondary-text-color); font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; } tbody tr { cursor:pointer; } tbody tr:hover { background:var(--secondary-background-color); } tbody tr:last-child td { border-bottom:0; } tr.uninstalled { opacity:.72; }
+      .result-count { color:var(--secondary-text-color); margin:0 0 8px 4px; } .table-wrap { overflow:auto; } table { width:100%; border-collapse:collapse; min-width:980px; } th,td { padding:13px 12px; text-align:left; border-bottom:1px solid var(--divider-color); } th { color:var(--secondary-text-color); font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; } .table-sort { min-height:0; padding:0; border:0; border-radius:4px; color:inherit; background:transparent; font-size:inherit; text-transform:inherit; letter-spacing:inherit; font-weight:600; } .table-sort:hover { color:var(--primary-color); } .table-sort span { display:inline-block; min-width:1em; margin-left:4px; color:var(--primary-color); } tbody tr { cursor:pointer; } tbody tr:hover { background:var(--secondary-background-color); } tbody tr:last-child td { border-bottom:0; } tr.uninstalled { opacity:.72; }
       .hero-title { display:flex; align-items:center; gap:14px; } .hero-icon { display:grid; place-items:center; width:52px; height:52px; padding:7px; background:var(--primary-color); border-radius:16px; box-shadow:var(--ha-card-box-shadow, none); } .hero-icon img { width:100%; height:100%; object-fit:contain; border-radius:10px; }
-      .integration-cell { display:flex; align-items:center; gap:12px; min-width:200px; } .integration-cell strong,.integration-cell small { display:block; } .integration-cell small,td small { color:var(--secondary-text-color); margin-top:3px; }
+      .integration-cell { display:flex; align-items:center; gap:12px; min-width:200px; } .integration-cell strong,.integration-cell small { display:block; } .integration-cell small,td small { color:var(--secondary-text-color); margin-top:3px; } td .review-state { font-size:.78rem; }
       .item-icon-wrap { display:grid; place-items:center; width:40px; height:40px; flex:0 0 40px; } .item-icon { width:40px; height:40px; object-fit:contain; border-radius:8px; } .item-icon.fallback { display:grid; place-items:center; color:var(--primary-color); background:var(--secondary-background-color); border:1px solid var(--divider-color); }
       [hidden] { display:none !important; }
       .category-label { display:inline-flex; align-items:center; gap:6px; color:var(--secondary-text-color); } .category-label ha-icon { --mdc-icon-size:18px; color:var(--primary-color); }

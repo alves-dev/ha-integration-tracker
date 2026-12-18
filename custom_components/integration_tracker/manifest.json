@@ -4,6 +4,9 @@
   "codeowners": [
     "@alves-dev"
   ],
+  "categories": [
+    "computers_network"
+  ],
   "config_flow": true,
   "dependencies": [
     "frontend",
@@ -16,5 +19,5 @@
   "integration_type": "service",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/alves-dev/ha-integration-tracker/issues",
-  "version": "2026.11.0"
+  "version": "2026.12.0"
 }
