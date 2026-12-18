@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="custom_components/integration_tracker/brand/logo.png" alt="Integration Tracker" width="420">
+</p>
+
 # Integration Tracker
 
 [![Quality Gate](https://sonar.alves-dev.com/api/project_badges/measure?project=ha-integration-tracker&metric=alert_status)](https://sonar.alves-dev.com/dashboard?id=ha-integration-tracker)
@@ -22,6 +26,18 @@ HACS or Marketplace remains responsible for installation and updates. Integratio
 - Filters by installation, status, rating, review state, source, category, and tags.
 - Sorts by name, rating, status, review date, discovery date, usage count, or installation state.
 - Exposes an administrator-only panel in the Home Assistant sidebar.
+
+## Visual tour
+
+The short demo below shows the administrator panel, the integration detail view,
+provider metadata, update availability, tag chips, and the usage/review sections.
+
+![Integration Tracker inventory overview](docs/demos/generated/integration-tracker-overview.png)
+
+![Integration Tracker detail panel](docs/demos/generated/integration-tracker.gif)
+
+[Open the static screenshot](docs/demos/generated/integration-tracker.png) ·
+[Watch the WebM recording](docs/demos/generated/integration-tracker.webm)
 
 ## Requirements
 
@@ -74,6 +90,7 @@ Only administrator users can see the panel or call its WebSocket operations.
 - [WebSocket API](docs/api.md)
 - [Compatibility](docs/compatibility.md)
 - [Development and testing](docs/development.md)
+- [Reproducible visual demo](docs/demos/source/integration-tracker.yaml)
 
 ## License
 

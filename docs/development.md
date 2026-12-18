@@ -35,3 +35,12 @@ dev/stop-ha.sh
 The panel uses browser-native JavaScript and Home Assistant custom elements. It does not have a Node build step. The backend serves `frontend/integration-tracker-panel.js` directly through a versioned static URL.
 
 When testing the panel, verify an administrator can open and mutate it, a non-administrator cannot see or call it, and the interface remains legible under light, dark, and custom themes. Also check narrow screens, empty registries, community-store failure, the optional configured-Core inventory, real brand icons, icon fallbacks, and loading states.
+
+## Visual demo
+
+The read-only panel demo is defined in
+[`docs/demos/source/integration-tracker.yaml`](demos/source/integration-tracker.yaml).
+It can be replayed against the shared local Home Assistant instance with the
+`ha-integration-demos` skill. Generated WebM, GIF, and PNG artifacts belong in
+[`docs/demos/generated/`](demos/generated/); do not store authentication state
+or credentials in the repository.

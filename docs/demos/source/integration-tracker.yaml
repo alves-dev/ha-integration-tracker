@@ -1,0 +1,32 @@
+name: integration-tracker
+description: Show the tracker inventory and an expanded integration detail panel.
+output: integration-tracker
+
+viewport:
+  width: 1280
+  height: 720
+
+steps:
+  - goto: /integration-tracker
+  - wait: 1000
+  - assert:
+      role: heading
+      name: "Integration Tracker"
+  - click:
+      role: row
+      name: /HA Organizer alves-dev\/ha-organizer/
+  - wait: 700
+  - assert:
+      text: "Provider metadata"
+  - assert:
+      text: "Your tracking data"
+  - assert:
+      text: "Reviews"
+  - click:
+      text: "Known usages"
+  - wait: 500
+  - assert:
+      text: "Manual usages"
+  - assert:
+      text: "Automatic detections"
+  - screenshot: final

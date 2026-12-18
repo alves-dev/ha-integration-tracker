@@ -46,6 +46,8 @@
 - Made the panel's `Known usages` section collapsible by default.
 - Reworked the review area into a clearer status summary and history timeline.
 - Added next-review scheduling, state icons, and collapsible long review histories.
+- Added a reproducible read-only Playwright demo and README visual tour assets.
+- Added the integration logo and inventory overview screenshot to the README.
 
 ## 2026.11.06
 

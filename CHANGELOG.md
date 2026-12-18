@@ -17,6 +17,8 @@ All user-relevant changes are documented in this file.
 - Made the `Known usages` section collapsible to keep the details view compact.
 - Reworked the review panel into a visual status summary and history timeline.
 - Added the next review date, state icons, and a collapsible history for review records.
+- Added a reproducible panel demo with README GIF, PNG, and WebM assets.
+- Added a branded README header and an inventory overview screenshot.
 
 ### Fixed
 
