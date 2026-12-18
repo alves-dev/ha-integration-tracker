@@ -1,8 +1,12 @@
+<p align="center">
+  <img src="custom_components/integration_tracker/brand/logo.png" alt="Integration Tracker" width="420">
+</p>
+
 # Integration Tracker
 
 [![Quality Gate](https://sonar.alves-dev.com/api/project_badges/measure?project=ha-integration-tracker&metric=alert_status)](https://sonar.alves-dev.com/dashboard?id=ha-integration-tracker)
 [![Coverage](https://sonar.alves-dev.com/api/project_badges/measure?project=ha-integration-tracker&metric=coverage)](https://sonar.alves-dev.com/dashboard?id=ha-integration-tracker)
-![Version](https://img.shields.io/badge/Version-2026.11.0-41BDF5?style=flat-square)
+![Version](https://img.shields.io/badge/Version-2026.12.0-41BDF5?style=flat-square)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-41BDF5?logo=homeassistant)
 
 Integration Tracker is a Home Assistant custom integration for understanding and maintaining repositories installed through HACS or the Home Assistant Marketplace. It keeps the context the community store does not own: why a repository is installed, where it is used, how useful it has been, and when it should be reviewed again.
@@ -23,6 +27,18 @@ HACS or Marketplace remains responsible for installation and updates. Integratio
 - Sorts by name, rating, status, review date, discovery date, usage count, or installation state.
 - Exposes an administrator-only panel in the Home Assistant sidebar.
 
+## Visual tour
+
+The short demo below shows the administrator panel, the integration detail view,
+provider metadata, update availability, tag chips, and the usage/review sections.
+
+![Integration Tracker inventory overview](docs/demos/generated/integration-tracker-overview.png)
+
+![Integration Tracker detail panel](docs/demos/generated/integration-tracker.gif)
+
+[Open the static screenshot](docs/demos/generated/integration-tracker.png) ·
+[Watch the WebM recording](docs/demos/generated/integration-tracker.webm)
+
 ## Requirements
 
 - Home Assistant 2025.1.0 or newer.
@@ -31,21 +47,22 @@ HACS or Marketplace remains responsible for installation and updates. Integratio
 
 If HACS or Marketplace is temporarily unavailable, Integration Tracker preserves the registry and reports the synchronization error. Repositories are marked as uninstalled only after the active store returns a successful complete snapshot.
 
-## HACS availability
+## Marketplace availability
 
-Integration Tracker is available as a HACS custom repository and is not currently listed in the default catalog. On Home Assistant 2026.11 and newer, install it from Marketplace. On older versions, add `https://github.com/alves-dev/ha-integration-tracker` to HACS as an `Integration` repository.
+![Marketplace](https://img.shields.io/badge/Marketplace-Default%20Repository-18BC9C?style=flat-square)
+
+Integration Tracker is available in Marketplace's default catalog. Search for **Integration Tracker** in Marketplace to install it. On older Home Assistant versions, the same repository is available through HACS.
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=alves-dev&repository=ha-integration-tracker&category=integration)
 
 ## Installation
 
-### HACS custom repository
+### Marketplace or HACS
 
-1. Open HACS in Home Assistant, or Marketplace on Home Assistant 2026.11 and newer.
-2. Open the custom repositories dialog.
-3. Add `https://github.com/alves-dev/ha-integration-tracker` with category **Integration**.
-4. Find **Integration Tracker**, install it, and restart Home Assistant.
-5. Open **Settings → Devices & services → Add integration** and select **Integration Tracker**.
+1. Open Marketplace, or open HACS on older Home Assistant versions.
+2. Search for **Integration Tracker** and install it.
+3. Restart Home Assistant.
+4. Open **Settings → Devices & services → Add integration** and select **Integration Tracker**.
 
 ### Manual installation
 
@@ -73,6 +90,7 @@ Only administrator users can see the panel or call its WebSocket operations.
 - [WebSocket API](docs/api.md)
 - [Compatibility](docs/compatibility.md)
 - [Development and testing](docs/development.md)
+- [Reproducible visual demo](docs/demos/source/integration-tracker.yaml)
 
 ## License
 

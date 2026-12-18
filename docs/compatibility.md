@@ -2,6 +2,7 @@
 
 | Integration version | Minimum Home Assistant | Discovery backend | Notes                                                                |
 |---------------------|------------------------|-------------------|----------------------------------------------------------------------|
+| `2026.12.0`         | `2025.1`               | Marketplace/HACS  | Sorts the panel inventory directly from clickable table headers       |
 | `2026.11.0`         | `2025.1`               | Marketplace/HACS  | Keeps usage detection non-blocking and reads dashboards from active Lovelace runtime |
 | `2026.10.1`         | `2025.1`               | Marketplace/HACS  | Adds automatic usage detection for integrations, dashboards, automations, and scripts |
 | `2026.10.0`         | `2025.1`               | Marketplace/HACS  | Marketplace on HA 2026.11+; preserves existing HACS record identity |

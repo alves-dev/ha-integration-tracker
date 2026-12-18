@@ -30,6 +30,26 @@
 *This changelog documents the state when Context Mesh was added.*
 *Future changes will be tracked below.*
 
+## 2026.12.18
+
+- Validated the integration against the Home Assistant integration standards.
+- Classified the integration for Marketplace browsing under `computers_network`.
+- Updated the README to document its default Marketplace availability and installation paths.
+- Simplified panel sorting by moving sort and direction controls into clickable table headers.
+- Fixed duplicated review text in the panel's `Last review` column.
+- Expanded the integration details dialog and separated manual usages from
+  automatic detections with a beta indicator.
+- Replaced textual installation states with accessible themed icons.
+- Reworked panel tag editing into removable chips with keyboard-friendly entry.
+- Kept tag removal controls visible for clearer interaction on all devices.
+- Added a themed update indicator for installed items with a newer available version.
+- Made the panel's `Known usages` section collapsible by default.
+- Reworked the review area into a clearer status summary and history timeline.
+- Added next-review scheduling, state icons, and collapsible long review histories.
+- Added a reproducible read-only Playwright demo and README visual tour assets.
+- Added the integration logo and inventory overview screenshot to the README.
+- Fixed manifest ordering and Config Entry-only schema validation for Hassfest.
+
 ## 2026.11.06
 
 - Moved blueprint filesystem traversal to Home Assistant's executor so usage
